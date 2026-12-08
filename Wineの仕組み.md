@@ -3,9 +3,7 @@
 現場でMacでWindowsアプリを動かすために使っており、仕組みが気になったから。
 
 ## 仕組み
-Windowsアプリは.exe、.dllといったPE形式のファイルであり、起動時にWindows APIを呼ぶ。  
-しかしLinuxアプリは基本的にELF形式であり、なおかつWindows APIがない。  
-そのためWineはWindows APIを再実装している。
+Windowsアプリが呼ぶWindows APIとは、以下のようなもの。
 - kernel32.dll	
   ファイル操作・メモリ管理
 - user32.dll
@@ -18,7 +16,10 @@ Windowsアプリは.exe、.dllといったPE形式のファイルであり、起
   ネットワーク通信
 - d3d11.dll	
   Direct3D 11  
-また、WineはPE形式のファイルをELF形式と同様に解釈できる。  
+C/C++では、<windows.h>のようなヘッダファイルから使用可能。  
+LinuxやMacには当然ながら存在しないため、WineはこのWindows APIを**独自に再実装**している。  
+
+また、WineはPE形式のファイルを**ELF形式と同様に解釈可能**。  
 .exeなどの実行ファイルには機械語でCPU命令が書かれており、PE形式でもELF形式でもその機械語は同じ。  
 しかしファイルの中のどこに格納されているか、メモリのどこに配置するかが異なる。  
 そこでWineがPEヘッダを解析し、メモリを再配置することで差を吸収している。
